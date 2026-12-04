@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="14ZA — independent streetwear. Discover oversized tees and everyday essentials.">
+  <meta name="theme-color" content="#080808">
+  <title>14ZA — Official Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">14ZA STREETWEAR — NEW DROP COMING SOON</div>
+  <header class="header">
+    <a class="logo" href="#" aria-label="14ZA home">14<span>ZA</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#collection">Collection</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-toggle" id="cartToggle" aria-label="Open shopping cart">BAG <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">INDEPENDENT STREETWEAR</p>
+        <h1>MAKE<br>YOUR <em>MARK.</em></h1>
+        <p class="hero-text">Everyday pieces. A statement of your own.</p>
+        <a class="button button-light" href="#collection">SHOP THE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="14ZA streetwear graphic">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-mark">14ZA</div>
+        <div class="hero-caption">NOT MADE TO BLEND IN<br>EST. 2026</div>
+      </div>
+      <div class="hero-index">01 / 03</div>
+    </section>
+
+    <section class="ticker" aria-label="Brand statement"><span>OWN YOUR STYLE ✳ 14ZA ✳ OWN YOUR STYLE ✳ 14ZA ✳ OWN YOUR STYLE ✳ 14ZA ✳</span></section>
+
+    <section class="section collection" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">CURATED FOR EVERYDAY</p><h2>THE COLLECTION<span>.</span></h2></div>
+        <p class="muted">Choose your fit. Make it yours.</p>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="manifesto" id="about">
+      <p class="eyebrow">THE 14ZA POINT OF VIEW</p>
+      <h2>STYLE ISN’T<br>ABOUT FITTING IN.<br><em>IT’S ABOUT YOU.</em></h2>
+      <p>14ZA is an independent streetwear concept built around bold identity, clean essentials and confidence in your own style.</p>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div><p class="eyebrow">NEED A HAND?</p><h2>LET’S TALK<span>.</span></h2><p class="muted">Questions about sizing, products or an order? Message us on WhatsApp.</p></div>
+      <a class="button button-light" id="contactWhatsapp" href="#" target="_blank" rel="noopener">CHAT ON WHATSAPP ↗</a>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#">14<span>ZA</span></a><p>© <span id="year"></span> 14ZA. ALL RIGHTS RESERVED.</p><a href="#top">BACK TO TOP ↑</a></footer>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping bag" aria-hidden="true">
+    <div class="cart-head"><h2>YOUR BAG</h2><button id="closeCart" aria-label="Close cart">✕</button></div>
+    <div id="cartItems" class="cart-items"><p class="muted">Your bag is empty.</p></div>
+    <div class="cart-bottom"><div class="total"><span>SUBTOTAL</span><strong id="cartTotal">0 MAD</strong></div><button class="button button-light full" id="checkout">ORDER ON WHATSAPP ↗</button><small>Shipping and final details are confirmed by WhatsApp.</small></div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>
