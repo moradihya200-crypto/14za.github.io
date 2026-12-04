@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14za | متجر التيشورتات العصرية</title>
+    <!-- استيراد خط القاهرة العربي وخط Syne الإنجليزي للشعار -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF5500',
+                            orangeLight: '#FF7733',
+                            black: '#0A0A0A',
+                            dark: '#141414',
+                            card: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تنسيقات مخصصة للحركات والتأثيرات البصرية */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .brand-logo {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.05em;
+        }
+
+        /* تأثير التوهج البرتقالي */
+        .orange-glow {
+            box-shadow: 0 0 35px rgba(255, 85, 0, 0.35);
+        }
+        .orange-text-glow {
+            text-shadow: 0 0 25px rgba(255, 85, 0, 0.6);
+        }
+
+        /* حركة الطفو للعناصر الرسومية */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* حركة الدوران البطيء */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 18s linear infinite;
+        }
+
+        /* شريط التمرير اللانهائي (Marquee) */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 22s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* بطاقة المنتج وتأثير الميلان والتكبير */
+        .product-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #FF5500;
+            box-shadow: 0 15px 35px -10px rgba(255, 85, 0, 0.25);
+        }
+        .product-card:hover .shirt-mockup {
+            transform: scale(1.07) rotate(-2deg);
+        }
+        .shirt-mockup {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* تخصيص شريط التمرير (Scrollbar) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF5500;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-orange selection:text-white">
+
+    <!-- ================= 1. شريط التنقل العلوي (Navbar) ================= -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-brand-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- شعار العلامة -->
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="w-3 h-3 rounded-full bg-brand-orange group-hover:scale-125 transition-transform"></span>
+                <span class="brand-logo text-3xl sm:text-4xl font-extrabold text-white tracking-tighter">
+                    14<span class="text-brand-orange">za</span>
+                </span>
+            </a>
+
+            <!-- روابط التنقل (سطح المكتب) -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-gray-300">
+                <a href="#home" class="hover:text-brand-orange transition-colors">الرئيسية</a>
+                <a href="#collection" class="hover:text-brand-orange transition-colors">التشكيلة</a>
+                <a href="#about" class="hover:text-brand-orange transition-colors">عن العلامة</a>
+                <a href="#footer" class="hover:text-brand-orange transition-colors">تواصل معنا</a>
+            </nav>
+
+            <!-- أزرار التفاعل (السلة + القائمة للموبايل) -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" aria-label="سلة التسوق" class="relative p-3 rounded-xl bg-brand-card border border-white/10 hover:border-brand-orange text-white transition-all active:scale-95">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-brand-orange text-white text-xs font-bold flex items-center justify-center shadow-lg">0</span>
+                </button>
+
+                <!-- زر قائمة الهاتف -->
+                <button onclick="toggleMobileMenu()" aria-label="القائمة" class="md:hidden p-3 rounded-xl bg-brand-card border border-white/10 text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهاتف -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-b border-white/10 px-6 py-4 space-y-3 font-semibold">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-orange">الرئيسية</a>
+            <a href="#collection" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-orange">التشكيلة</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-orange">عن العلامة</a>
+            <a href="#footer" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-orange">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- ================= 2. قسم الواجهة الرئيسية (Hero Section) ================= -->
+    <section id="home" class="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden">
+        <!-- خلفيات ضوئية متوهجة -->
+        <div class="absolute top-1/4 -right-20 w-96 h-96 bg-brand-orange/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 -left-20 w-80 h-80 bg-brand-orange/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- النصوص والأزرار -->
+            <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-orange/15 border border-brand-orange/40 text-brand-orange text-sm font-bold">
+                    <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+                    <span>إصدار الشتاء والربيع الحصري • DROP 04</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black leading-tight">
+                    أسلوب الشارع بروح
+                    <span class="block text-brand-orange orange-text-glow mt-2">جريئة ومختلفة.</span>
+                </h1>
+
+                <p class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    في <span class="brand-logo text-white font-bold">14za</span> نصنع تيشورتات أوفرسايز وكلاسيك بخامات قطنية فاخرة وتصاميم عصرية تعكس شخصيتك القوية في كل خطوة.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#collection" class="px-8 py-4 rounded-2xl bg-brand-orange hover:bg-brand-orangeLight text-white font-bold text-lg orange-glow transition-all transform hover:-translate-y-1 flex items-center gap-3">
+                        <span>تسوق الآن</span>
+                        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                    <a href="#about" class="px-8 py-4 rounded-2xl bg-brand-card hover:bg-white/10 border border-white/15 text-white font-bold text-lg transition-all">
+                        اكتشف القصة
+                    </a>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-black text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-gray-400">قطن مغربي فاخر</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-black text-brand-orange">240 GSM</p>
+                        <p class="text-xs sm:text-sm text-gray-400">كثافة نسيج عالية</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-black text-white">48 ساعة</p>
+                        <p class="text-xs sm:text-sm text-gray-400">توصيل لجميع المدن</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- العرض البصري المتحرك للتيشورت الرئيسي -->
+            <div class="lg:col-span-5 relative flex items-center justify-center">
+                <!-- دائرة دوارة خلفية -->
+                <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-2 border-dashed border-brand-orange/40 animate-spin-slow"></div>
+                <div class="absolute w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-brand-orange/20 to-transparent blur-xl"></div>
+
+                <!-- بطاقة عرض التيشورت الطافي -->
+                <div class="relative animate-float bg-gradient-to-b from-brand-card to-brand-black p-6 sm:p-8 rounded-3xl border border-white/15 shadow-2xl max-w-sm w-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 rounded-full bg-brand-orange text-xs font-bold">الأكثر مبيعاً • CYBER DROP</span>
+                        <span class="brand-logo text-sm text-gray-400">14ZA-01</span>
+                    </div>
+
+                    <!-- عرض التيشورت الرئيسي (صورة حقيقية من GitHub أو رسم مطابق تلقائي) -->
+                    <div id="hero-shirt-container" class="py-3 flex justify-center items-center bg-brand-black/50 rounded-2xl border border-white/5 overflow-hidden relative min-h-[260px]">
+                        <img src="images/tshirt-black.png" alt="تيشورت 14za سايبر ترايبال أسود" class="w-64 h-64 object-contain drop-shadow-[0_20px_25px_rgba(255,85,0,0.28)] transition-transform duration-500 hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="hidden w-full" id="hero-svg-fallback"></div>
+                    </div>
+
+                    <!-- أزرار تبديل لون العرض في الواجهة -->
+                    <div class="flex items-center justify-center gap-3 mt-4">
+                        <span class="text-xs text-gray-400 font-bold">استعراض الألوان:</span>
+                        <button onclick="switchHeroShirt('black')" title="أسود فاحم" class="w-6 h-6 rounded-full bg-[#111111] border-2 border-brand-orange ring-2 ring-brand-orange/40 transition-transform hover:scale-110"></button>
+                        <button onclick="switchHeroShirt('purple')" title="بنفسجي ملكي" class="w-6 h-6 rounded-full bg-[#3B0764] border-2 border-white/30 transition-transform hover:scale-110"></button>
+                        <button onclick="switchHeroShirt('white')" title="أبيض ناصع" class="w-6 h-6 rounded-full bg-[#F5F5F5] border-2 border-white/30 transition-transform hover:scale-110"></button>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 mt-4 border-t border-white/10">
+                        <div>
+                            <h3 id="hero-shirt-title" class="font-bold text-lg">تيشورت 14za ترايبال أسود</h3>
+                            <p class="text-brand-orange font-black text-xl">269 درهم</p>
+                        </div>
+                        <button onclick="quickAddHero()" class="px-4 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeLight text-white font-bold transition-transform active:scale-90">
+                            + أضف
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. شريط التمرير المتحرك (Infinite Marquee) ================= -->
+    <div class="bg-brand-orange text-brand-black py-3.5 overflow-hidden border-y-2 border-white/20 select-none">
+        <div class="animate-marquee flex items-center gap-8 font-black text-lg sm:text-xl uppercase tracking-wider">
+            <span>★ 14ZA STREETWEAR</span>
+            <span>•</span>
+            <span>تصاميم حصرية ومحدودة</span>
+            <span>•</span>
+            <span>FREE SHIPPING OVER 500 MAD</span>
+            <span>•</span>
+            <span>جودة قطن فائقة 100%</span>
+            <span>•</span>
+            <span>14ZA MOROCCO</span>
+            <span>•</span>
+            <span>توصيل سريع لجميع المدن</span>
+            <span>•</span>
+            <!-- تكرار لاستمرارية الحركة بسلاسة -->
+            <span>★ 14ZA STREETWEAR</span>
+            <span>•</span>
+            <span>تصاميم حصرية ومحدودة</span>
+            <span>•</span>
+            <span>FREE SHIPPING OVER 500 MAD</span>
+            <span>•</span>
+            <span>جودة قطن فائقة 100%</span>
+            <span>•</span>
+            <span>14ZA MOROCCO</span>
+            <span>•</span>
+            <span>توصيل سريع لجميع المدن</span>
+            <span>•</span>
+        </div>
+    </div>
+
+    <!-- ================= 4. قسم التشكيلة والمنتجات (Product Showcase) ================= -->
+    <section id="collection" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="text-brand-orange font-bold text-sm tracking-wider uppercase">تشكيلة 2026</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2">أحدث إصدارات <span class="brand-logo text-brand-orange">14za</span></h2>
+            </div>
+
+            <!-- أزرار الفلترة حسب الفئة -->
+            <div id="filter-tabs" class="flex flex-wrap gap-2">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-orange text-white transition-all">جميع الألوان (3)</button>
+                <button data-filter="black" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-card text-gray-300 hover:text-white border border-white/10 transition-all">الأسود الفاحم</button>
+                <button data-filter="purple" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-card text-gray-300 hover:text-white border border-white/10 transition-all">البنفسجي الملكي</button>
+                <button data-filter="white" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-card text-gray-300 hover:text-white border border-white/10 transition-all">الأبيض الناصع</button>
+            </div>
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+        </div>
+
+        <!-- ملاحظة تجهيز الصور لـ GitHub -->
+        <div class="mt-12 p-5 rounded-2xl bg-brand-card/70 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-brand-orange shrink-0"></span>
+                <p>جاهز للنشر على <strong class="text-white">GitHub Pages</strong>: ضع صور التيشورتات الثلاثة داخل مجلد <code class="px-2 py-0.5 rounded bg-black text-brand-orange font-mono" dir="ltr">images/</code> بالأسماء التالية ليتم عرضها تلقائياً:</p>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs" dir="ltr">
+                <span class="px-2.5 py-1 rounded-lg bg-black border border-white/10 text-gray-300">images/tshirt-black.png</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black border border-white/10 text-gray-300">images/tshirt-purple.png</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black border border-white/10 text-gray-300">images/tshirt-white.png</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. قسم عن العلامة والمميزات (Brand Story) ================= -->
+    <section id="about" class="py-20 bg-brand-dark border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-orange font-bold text-sm">لماذا تختار 14za؟</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2">أكثر من مجرد تيشورت، إنها هوية.</h2>
+                <p class="text-gray-400 mt-4 text-lg">ولدت علامة 14za من شغف ثقافة الشارع العصري، لنقدم قطعاً تجمع بين الراحة المطلقة والجرأة البصرية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- ميزة 1 -->
+                <div class="p-8 rounded-3xl bg-brand-card border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">خامات قطنية ثقيلة</h3>
+                    <p class="text-gray-400 leading-relaxed">نستخدم قطن ممشط 100% بكثافة 240 غرام للمتر المربع لضمان ثبات القصة وعدم تغير اللون مع الغسيل.</p>
+                </div>
+
+                <!-- ميزة 2 -->
+                <div class="p-8 rounded-3xl bg-brand-card border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">طباعة عالية الدقة</h3>
+                    <p class="text-gray-400 leading-relaxed">تقنيات طباعة سلك سكرين وطباعة بارزة (Puff Print) تمنح كل تصميم ملمساً فريداً يدوم طويلاً.</p>
+                </div>
+
+                <!-- ميزة 3 -->
+                <div class="p-8 rounded-3xl bg-brand-card border border-white/10 hover:border-brand-orange transition-colors">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">توصيل سريع والدفع عند الاستلام</h3>
+                    <p class="text-gray-400 leading-relaxed">اطلب الآن واستلم طردك في أقل من 48 ساعة في جميع المدن المغربية مع إمكانية الدفع نقداً عند الاستلام.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. التذييل (Footer) ================= -->
+    <footer id="footer" class="bg-brand-black pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#" class="brand-logo text-4xl font-extrabold text-white">14<span class="text-brand-orange">za</span></a>
+                    <p class="text-gray-400 max-w-sm leading-relaxed">
+                        علامة تجارية عصرية متخصصة في أزياء الشارع والتيشورتات الشبابية بتصاميم جريئة وخامات استثنائية.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-bold text-lg text-white">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-brand-orange transition-colors">الرئيسية</a></li>
+                        <li><a href="#collection" class="hover:text-brand-orange transition-colors">التشكيلة الكاملة</a></li>
+                        <li><a href="#about" class="hover:text-brand-orange transition-colors">جودة التصنيع</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-bold text-lg text-white">اشترك ليصلك كل جديد</h4>
+                    <p class="text-gray-400 text-sm">احصل على إشعارات فور إطلاق الإصدارات المحدودة وخصم 10% على طلبك الأول.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" required placeholder="بريدك الإلكتروني..." class="w-full px-4 py-3 rounded-xl bg-brand-card border border-white/15 text-white focus:outline-none focus:border-brand-orange">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeLight text-white font-bold transition-colors shrink-0">اشتراك</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-sm">
+                <p>© 2026 <span class="brand-logo text-white">14za</span>. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-brand-orange transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-brand-orange transition-colors">TikTok</a>
+                    <a href="#" class="hover:text-brand-orange transition-colors">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= 7. درج سلة التسوق الجانبي (Shopping Cart Drawer) ================= -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-brand-dark border-r border-white/15 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- رأس السلة -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <h3 class="text-xl font-black">سلة التسوق</h3>
+                <span id="drawer-count" class="px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange text-sm font-bold">0 قطع</span>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-xl bg-brand-card hover:bg-white/10 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- محتوى السلة -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- يتم حقن العناصر هنا -->
+        </div>
+
+        <!-- ذيل السلة والدفع -->
+        <div id="cart-footer" class="p-6 border-t border-white/10 bg-brand-black space-y-4">
+            <div class="flex items-center justify-between text-lg font-bold">
+                <span class="text-gray-400">المجموع الإجمالي:</span>
+                <span id="cart-total" class="text-2xl font-black text-brand-orange">0 درهم</span>
+            </div>
+            <button onclick="openCheckoutModal()" id="checkout-btn" disabled class="w-full py-4 rounded-2xl bg-brand-orange hover:bg-brand-orangeLight disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-lg transition-all">
+                إتمام الطلب الآن
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= 8. نافذة إتمام الطلب (Checkout Modal) ================= -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-brand-dark border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 left-5 p-2 rounded-xl bg-brand-card text-gray-400 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div id="checkout-form-container">
+                <h3 class="text-2xl font-black mb-1">معلومات التوصيل</h3>
+                <p class="text-gray-400 text-sm mb-6">الدفع نقداً عند استلام طلبك</p>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold mb-1.5">الاسم الكامل</label>
+                        <input type="text" required placeholder="مثال: أمين العلوي" class="w-full px-4 py-3 rounded-xl bg-brand-card border border-white/15 text-white focus:outline-none focus:border-brand-orange">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1.5">رقم الهاتف</label>
+                        <input type="tel" required placeholder="06 XX XX XX XX" class="w-full px-4 py-3 rounded-xl bg-brand-card border border-white/15 text-white focus:outline-none focus:border-brand-orange text-left" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1.5">المدينة والعنوان</label>
+                        <input type="text" required placeholder="الدار البيضاء، حي المعاريف..." class="w-full px-4 py-3 rounded-xl bg-brand-card border border-white/15 text-white focus:outline-none focus:border-brand-orange">
+                    </div>
+                    <button type="submit" class="w-full py-4 mt-2 rounded-2xl bg-brand-orange hover:bg-brand-orangeLight text-white font-black text-lg orange-glow transition-all">
+                        تأكيد الطلب
+                    </button>
+                </form>
+            </div>
+
+            <!-- رسالة نجاح الطلب -->
+            <div id="checkout-success" class="hidden text-center py-8 space-y-4">
+                <div class="w-20 h-20 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center mx-auto">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-black">تم استلام طلبك بنجاح!</h3>
+                <p class="text-gray-400">شكراً لثقتك بـ <span class="brand-logo text-white font-bold">14za</span>. سيتصل بك فريقنا قريباً لتأكيد الشحن.</p>
+                <button onclick="closeCheckoutModal()" class="px-8 py-3 rounded-xl bg-brand-orange text-white font-bold">مواصلة التسوق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-card border-r-4 border-brand-orange text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 font-bold">
+        <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+        <span id="toast-msg">تمت الإضافة إلى السلة</span>
+    </div>
+
+    <!-- ================= الأكواد البرمجية التفاعلية (JavaScript) ================= -->
+    <script>
+        // بيانات تيشورتات 14za الثلاثة الحصرية (مطابقة للتصاميم المرفقة)
+        const products = [
+            {
+                id: 1,
+                key: "black",
+                name: "تيشورت 14za ترايبال — أسود فاحم",
+                category: "black",
+                categoryLabel: "إصدار أساسي • Jet Black",
+                price: 269,
+                image: "images/tshirt-black.png",
+                shirtColor: "#111111",
+                collarColor: "#181818",
+                strokeColor: "#262626",
+                tribalColor: "#F8F8F8",
+                logoColor: "#F8F8F8",
+                description: "تيشورت أوفرسايز أسود فاحم بقطن ثقيل 240 GSM مع نقوش قبلية انسيابية بيضاء على الأكتاف والأكمام وشعار 14za القوطي في الصدر."
+            },
+            {
+                id: 2,
+                key: "purple",
+                name: "تيشورت 14za ترايبال — بنفسجي ملكي",
+                category: "purple",
+                categoryLabel: "إصدار خاص • Royal Purple",
+                price: 279,
+                image: "images/tshirt-purple.png",
+                shirtColor: "#3B0764",
+                collarColor: "#2E054E",
+                strokeColor: "#581C87",
+                tribalColor: "#FFFFFF",
+                logoColor: "#FFFFFF",
+                description: "تيشورت أوفرسايز بلون بنفسجي ملكي عميق مع نقوش حادة متدفقة باللون الأبيض وشعار 14za القوطي البارز في المنتصف."
+            },
+            {
+                id: 3,
+                key: "white",
+                name: "تيشورت 14za ترايبال — أبيض ناصع",
+                category: "white",
+                categoryLabel: "إصدار صيفي • Pure White",
+                price: 269,
+                image: "images/tshirt-white.png",
+                shirtColor: "#F4F4F5",
+                collarColor: "#E4E4E7",
+                strokeColor: "#D4D4D8",
+                tribalColor: "#0A0A0A",
+                logoColor: "#0A0A0A",
+                description: "تيشورت أوفرسايز أبيض ناصع بتباين قوي مع نقوش سوداء حادة على الجانبين والأكمام وشعار 14za القوطي الأسود."
+            }
+        ];
+
+        // حالة السلة والمقاسات المختارة
+        let cart = [];
+        let selectedSizes = {};
+        let currentHeroId = 1;
+        products.forEach(p => selectedSizes[p.id] = 'L');
+
+        // توليد رسم SVG مطابق تماماً لتصميم التيشورتات الثلاثة (قصة أوفرسايز + نقوش جانبية + شعار 14za القوطي)
+        function getExactTribalShirtSVG(product, sizeClass = "w-56 h-60") {
+            const uid = `clip-${product.key}-${Math.floor(Math.random() * 10000)}`;
+            return `
+                <svg viewBox="0 0 360 380" class="${sizeClass} mx-auto shirt-mockup drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)] select-none">
+                    <defs>
+                        <!-- قص النقوش بدقة داخل حدود التيشورت الأوفرسايز -->
+                        <clipPath id="${uid}">
+                            <path d="M112,34 L145,24 Q180,44 215,24 L248,34 L342,106 L304,162 L264,132 L264,352 L96,352 L96,132 L56,162 L18,106 Z"/>
+                        </clipPath>
+                    </defs>
+
+                    <!-- جسم التيشورت الأوفرسايز الأساسي -->
+                    <path d="M112,34 L145,24 Q180,44 215,24 L248,34 L342,106 L304,162 L264,132 L264,352 L96,352 L96,132 L56,162 L18,106 Z"
+                          fill="${product.shirtColor}" stroke="${product.strokeColor}" stroke-width="2"/>
+
+                    <!-- النقوش القبلية/النارية الانسيابية المطابقة للصورة على الأكتاف والأكمام والجوانب -->
+                    <g clip-path="url(#${uid})" fill="${product.tribalColor}">
+                        <!-- الجهة اليسرى (الكتف والجانب) -->
+                        <path d="M128,28 C105,52 125,75 158,95 C120,76 92,62 72,82 C108,82 126,112 146,158 C126,118 102,106 88,125 C118,148 134,195 104,258 C122,208 112,175 88,162 L76,225 C106,245 106,288 86,338 L86,75 Z"/>
+                        <!-- الكم الأيسر -->
+                        <path d="M84,96 L24,132 L46,168 C52,142 66,125 84,118 Z"/>
+                        <path d="M72,126 C62,140 60,154 64,168 L74,162 C70,148 72,136 82,126 Z"/>
+
+                        <!-- الجهة اليمنى (الكتف والجانب) -->
+                        <path d="M232,28 C255,52 235,75 202,95 C240,76 268,62 288,82 C252,82 234,112 214,158 C234,118 258,106 272,125 C242,148 226,195 256,258 C238,208 248,175 272,162 L284,225 C254,245 254,288 274,338 L274,75 Z"/>
+                        <!-- الكم الأيمن -->
+                        <path d="M276,96 L336,132 L314,168 C308,142 294,125 276,118 Z"/>
+                        <path d="M288,126 C298,140 300,154 296,168 L286,162 C290,148 288,136 278,126 Z"/>
+                    </g>
+
+                    <!-- خطوط خياطة الأكتاف والأكمام -->
+                    <line x1="96" y1="132" x2="96" y2="78" stroke="${product.strokeColor}" stroke-width="1.5" opacity="0.7"/>
+                    <line x1="264" y1="132" x2="264" y2="78" stroke="${product.strokeColor}" stroke-width="1.5" opacity="0.7"/>
+                    <line x1="96" y1="342" x2="264" y2="342" stroke="${product.strokeColor}" stroke-width="1.5" opacity="0.7"/>
+
+                    <!-- الياقة الدائرية المضلعّة -->
+                    <path d="M142,25 Q180,56 218,25 L212,33 Q180,62 148,33 Z" fill="${product.collarColor}" stroke="${product.strokeColor}" stroke-width="1.5"/>
+                    <path d="M145,24 Q180,43 215,24 Q180,53 145,24 Z" fill="#090909" opacity="0.35"/>
+                    <!-- ملصق الرقبة الداخلي -->
+                    <rect x="171" y="34" width="18" height="8" rx="1.5" fill="${product.tribalColor}" opacity="0.9"/>
+
+                    <!-- شعار 14za القوطي/السايبر في منتصف الصدر -->
+                    <g transform="translate(180, 126)">
+                        <!-- إطار الزخارف الحادة القوطية المحيطة بالشعار -->
+                        <path d="M0,-26 L4,-11 L24,-15 L12,-6 L42,0 L14,4 L26,14 L4,10 L0,26 L-4,10 L-26,14 L-14,4 L-42,0 L-12,-6 L-24,-15 L-4,-11 Z"
+                              fill="none" stroke="${product.logoColor}" stroke-width="1.4" opacity="0.9"/>
+                        <path d="M-36,-3 Q0,-16 36,-3 M-34,6 Q0,17 34,6" fill="none" stroke="${product.logoColor}" stroke-width="1.2"/>
+                        <!-- نص 14za في المنتصف -->
+                        <text x="0" y="5" text-anchor="middle" fill="${product.logoColor}" font-family="Syne, serif" font-weight="800" font-size="22" letter-spacing="-0.5">14za</text>
+                    </g>
+                </svg>
+            `;
+        }
+
+        // تبديل التيشورت المعروض في الواجهة الرئيسية (Hero)
+        function switchHeroShirt(key) {
+            const product = products.find(p => p.key === key);
+            if (!product) return;
+            currentHeroId = product.id;
+
+            const container = document.getElementById('hero-shirt-container');
+            const titleEl = document.getElementById('hero-shirt-title');
+            titleEl.textContent = product.name.replace(' — ', ' ');
+
+            container.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" class="w-64 h-64 object-contain drop-shadow-[0_20px_25px_rgba(255,85,0,0.28)] transition-transform duration-500 hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="hidden w-full">${getExactTribalShirtSVG(product, 'w-60 h-64')}</div>
+            `;
+        }
+
+        // عرض المنتجات في الشبكة
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card bg-brand-card rounded-3xl border border-white/10 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-gray-300">${product.categoryLabel}</span>
+                            <span class="text-brand-orange font-black text-xl">${product.price} درهم</span>
+                        </div>
+
+                        <!-- منطقة عرض التيشورت (تستخدم صورة GitHub تلقائياً مع بديل SVG مطابق 100%) -->
+                        <div class="bg-gradient-to-b from-white/[0.04] to-brand-black/80 rounded-2xl py-6 px-4 mb-5 border border-white/5 relative overflow-hidden flex items-center justify-center min-h-[270px]">
+                            <img src="${product.image}" alt="${product.name}" class="w-56 h-60 object-contain shirt-mockup drop-shadow-2xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="hidden w-full">${getExactTribalShirtSVG(product, 'w-56 h-60')}</div>
+                        </div>
+
+                        <h3 class="text-xl font-bold mb-2">${product.name}</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">${product.description}</p>
+
+                        <!-- اختيار المقاس -->
+                        <div class="flex items-center justify-between mb-5 pt-3 border-t border-white/5">
+                            <span class="text-xs text-gray-400 font-bold">اختر المقاس (Oversize):</span>
+                            <div class="flex gap-1.5">
+                                ${['S', 'M', 'L', 'XL'].map(size => `
+                                    <button onclick="selectSize(${product.id}, '${size}')"
+                                            id="size-${product.id}-${size}"
+                                            class="w-9 h-9 rounded-lg text-xs font-bold transition-all ${selectedSizes[product.id] === size ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/30' : 'bg-brand-black text-gray-400 border border-white/10 hover:border-brand-orange'}">
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart(${product.id})" class="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeLight text-white font-bold transition-all flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-brand-orange/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span>أضف إلى السلة</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // تغيير المقاس المختار
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            ['S', 'M', 'L', 'XL'].forEach(s => {
+                const btn = document.getElementById(`size-${productId}-${s}`);
+                if (btn) {
+                    btn.className = `w-9 h-9 rounded-lg text-xs font-bold transition-all ${s === size ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/30' : 'bg-brand-black text-gray-400 border border-white/10 hover:border-brand-orange'}`;
+                }
+            });
+        }
+
+        // إضافة منتج للسلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId];
+            const existingIndex = cart.findIndex(item => item.id === productId && item.size === size);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({ ...product, size, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" (${size}) للسلة`);
+        }
+
+        // إضافة سريعة من قسم الهيرو
+        function quickAddHero() {
+            addToCart(currentHeroId);
+            toggleCart();
+        }
+
+        // تحديث واجهة السلة
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('drawer-count');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            drawerCount.textContent = `${totalQty} قطع`;
+            totalEl.textContent = `${totalPrice} درهم`;
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-gray-500 py-16">
+                        <svg class="w-16 h-16 mb-4 opacity-30" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <p class="font-bold text-lg text-gray-400">سلة التسوق فارغة حالياً</p>
+                        <p class="text-sm mt-1">اختر تيشورتك المفضل من التشكيلة</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-brand-card border border-white/10">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 border border-white/15" style="background-color: ${item.shirtColor};">
+                        <span class="brand-logo font-extrabold text-xs" style="color: ${item.logoColor};">14za</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm truncate">${item.name}</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">المقاس: <span class="text-white font-bold">${item.size}</span> • ${item.price} درهم</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-brand-black border border-white/10 hover:border-brand-orange text-sm font-bold">-</button>
+                            <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-brand-black border border-white/10 hover:border-brand-orange text-sm font-bold">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeItem(${idx})" class="text-gray-500 hover:text-red-500 p-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // فتح وإغلاق درج السلة
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // قائمة الموبايل
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // الفلترة
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-card text-gray-300 hover:text-white border border-white/10 transition-all';
+                });
+                btn.className = 'filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-orange text-white transition-all';
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        // نافذة إتمام الطلب
+        function openCheckoutModal() {
+            toggleCart();
+            document.getElementById('checkout-form-container').classList.remove('hidden');
+            document.getElementById('checkout-success').classList.add('hidden');
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            cart = [];
+            updateCartUI();
+            document.getElementById('checkout-form-container').classList.add('hidden');
+            document.getElementById('checkout-success').classList.remove('hidden');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('شكراً لاشتراكك في نشرة 14za!');
+        }
+
+        // إشعار Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        // التهيئة الأولية عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            switchHeroShirt('black');
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
